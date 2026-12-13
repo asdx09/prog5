@@ -13,7 +13,7 @@ public class DailyMenu {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column
+    @Column(nullable = false, unique = true)
     private LocalDate date;
 
     @Column

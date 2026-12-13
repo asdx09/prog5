@@ -4,6 +4,7 @@ import hu.mik.pte.prog5.etterem.dto.DailyMenuDto;
 import hu.mik.pte.prog5.etterem.dto.DailyMenuSaveDto;
 import hu.mik.pte.prog5.etterem.entity.DailyMenu;
 import hu.mik.pte.prog5.etterem.entity.Dish;
+import hu.mik.pte.prog5.etterem.exception.ConflictException;
 import hu.mik.pte.prog5.etterem.repository.DailyMenuRepository;
 import hu.mik.pte.prog5.etterem.repository.DishRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -79,6 +80,11 @@ public class DailyMenuServiceImpl implements DailyMenuService {
     }
 
     private void fillMenu(DailyMenu menu, DailyMenuSaveDto dto) {
+        dailyMenuRepository.findByDate(dto.getDate())
+                .filter(existing -> !existing.getId().equals(menu.getId()))
+                .ifPresent(existing -> {
+                    throw new ConflictException("Erre a napra már van napi menü: " + dto.getDate());
+                });
         menu.setDate(dto.getDate());
         menu.setPrice(dto.getPrice());
 

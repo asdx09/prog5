@@ -66,18 +66,18 @@ public class DataSeeder implements CommandLineRunner {
         Category desszertek = category("Desszertek");
         Category italok = category("Italok");
 
-        Dish gulyas = dish("Gulyásleves", "Marhahúsos, csipetkével", 1890, levesek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Hungarian_goulash_soup.jpg/500px-Hungarian_goulash_soup.jpg", true, Set.of(a.get("Glutén"), a.get("Tojás"), a.get("Zeller")));
-        Dish hideg = dish("Hideg meggyleves", "Tejszínes, fahéjas", 1490, levesek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Sour_cherry_soup.jpg/500px-Sour_cherry_soup.jpg", true, Set.of(a.get("Tej")));
-        Dish husleves = dish("Újházi tyúkhúsleves", "Cérnametélttel, zöldségekkel", 1690, levesek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/%C3%9Ajh%C3%A1zy-ty%C3%BAkh%C3%BAsleves_from_Gy%C5%91r.png/500px-%C3%9Ajh%C3%A1zy-ty%C3%BAkh%C3%BAsleves_from_Gy%C5%91r.png", true, Set.of(a.get("Glutén"), a.get("Tojás"), a.get("Zeller")));
-        Dish porkolt = dish("Csirkepaprikás", "Galuskával, tejföllel", 3490, foetelek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Csirkepaprik%C3%A1s.jpg/500px-Csirkepaprik%C3%A1s.jpg", true, Set.of(a.get("Glutén"), a.get("Tej"), a.get("Tojás")));
-        Dish rantott = dish("Rántott sertésszelet", "Petrezselymes burgonyával", 3290, foetelek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Pork_schnitzel.jpg/500px-Pork_schnitzel.jpg", true, Set.of(a.get("Glutén"), a.get("Tojás")));
-        Dish hal = dish("Grillezett harcsa", "Párolt zöldségekkel, mustáros mártással", 4290, foetelek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Plated_grilled_fish.jpg/500px-Plated_grilled_fish.jpg", true, Set.of(a.get("Hal"), a.get("Mustár")));
-        Dish rizotto = dish("Gombás rizottó", "Vegetáriánus, parmezánnal", 2990, foetelek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Risotto_ai_funghi_porcini.JPG/500px-Risotto_ai_funghi_porcini.JPG", true, Set.of(a.get("Tej")));
-        Dish palacsinta = dish("Gundel palacsinta", "Diós töltelékkel, csokoládéöntettel", 1790, desszertek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Gundel_Palacsinta_at_Gundel.jpg/500px-Gundel_Palacsinta_at_Gundel.jpg", true, Set.of(a.get("Glutén"), a.get("Tej"), a.get("Tojás"), a.get("Dió")));
-        Dish somloi = dish("Somlói galuska", "Házi készítésű", 1690, desszertek, "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Soml%C3%B3i_galuska.jpg/500px-Soml%C3%B3i_galuska.jpg", false, Set.of(a.get("Glutén"), a.get("Tej"), a.get("Tojás"), a.get("Dió")));
-        Dish limonade = dish("Házi limonádé", "0,5 l, citromos-mentás", 990, italok, "https://upload.wikimedia.org/wikipedia/commons/2/28/LemonadeJuly2006.JPG", true, Set.of());
-        Dish kave = dish("Espresso", null, 590, italok, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Cup_of_espresso_02.jpg/500px-Cup_of_espresso_02.jpg", true, Set.of());
-        Dish tea = dish("Gyümölcstea", null, 690, italok, "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Nice_Cup_of_Tea.jpg/500px-Nice_Cup_of_Tea.jpg", true, Set.of());
+        Dish gulyas = dish("Gulyásleves", "Marhahúsos, csipetkével", 1890, levesek, "https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Glutén"), a.get("Tojás"), a.get("Zeller")));
+        Dish hideg = dish("Hideg meggyleves", "Tejszínes, fahéjas", 1490, levesek, "https://images.unsplash.com/photo-1621608953630-00d9eb860392?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Tej")));
+        Dish husleves = dish("Újházi tyúkhúsleves", "Cérnametélttel, zöldségekkel", 1690, levesek, "https://images.unsplash.com/photo-1612966948332-81d747414a8f?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Glutén"), a.get("Tojás"), a.get("Zeller")));
+        Dish porkolt = dish("Csirkepaprikás", "Galuskával, tejföllel", 3490, foetelek, "https://images.unsplash.com/photo-1624793936603-c68449688e6f?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Glutén"), a.get("Tej"), a.get("Tojás")));
+        Dish rantott = dish("Rántott sertésszelet", "Petrezselymes burgonyával", 3290, foetelek, "https://images.unsplash.com/photo-1599921841143-819065a55cc6?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Glutén"), a.get("Tojás")));
+        Dish hal = dish("Grillezett harcsa", "Párolt zöldségekkel, mustáros mártással", 4290, foetelek, "https://images.unsplash.com/photo-1792460238254-692ed9bbceac?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Hal"), a.get("Mustár")));
+        Dish rizotto = dish("Gombás rizottó", "Vegetáriánus, parmezánnal", 2990, foetelek, "https://images.unsplash.com/photo-1572424075298-e17403e6f3bf?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Tej")));
+        Dish palacsinta = dish("Gundel palacsinta", "Diós töltelékkel, csokoládéöntettel", 1790, desszertek, "https://images.unsplash.com/photo-1649873034148-7f06e5dafbd1?w=800&q=80&auto=format&fit=crop", true, Set.of(a.get("Glutén"), a.get("Tej"), a.get("Tojás"), a.get("Dió")));
+        Dish somloi = dish("Somlói galuska", "Házi készítésű", 1690, desszertek, "https://images.unsplash.com/photo-1648864885356-974990eef718?w=800&q=80&auto=format&fit=crop", false, Set.of(a.get("Glutén"), a.get("Tej"), a.get("Tojás"), a.get("Dió")));
+        Dish limonade = dish("Házi limonádé", "0,5 l, citromos-mentás", 990, italok, "https://images.unsplash.com/photo-1507281549113-040fcfef650e?w=800&q=80&auto=format&fit=crop", true, Set.of());
+        Dish kave = dish("Espresso", null, 590, italok, "https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?w=800&q=80&auto=format&fit=crop", true, Set.of());
+        Dish tea = dish("Gyümölcstea", null, 690, italok, "https://images.unsplash.com/photo-1669846840815-eac9fa239eb0?w=800&q=80&auto=format&fit=crop", true, Set.of());
 
         List<List<Dish>> rotation = List.of(
                 List.of(gulyas, porkolt, palacsinta),

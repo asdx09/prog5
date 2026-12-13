@@ -1,5 +1,5 @@
 {
-  "name": "zh-angular",
+  "name": "etterem-angular",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -29,4 +29,4 @@
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }
-}
+}

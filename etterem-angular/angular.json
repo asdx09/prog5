@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "zh-angular": {
+    "etterem-angular": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "zh-angular:build:production"
+              "buildTarget": "etterem-angular:build:production"
             },
             "development": {
-              "buildTarget": "zh-angular:build:development"
+              "buildTarget": "etterem-angular:build:development"
             }
           },
           "defaultConfiguration": "development",
