@@ -1,0 +1,34 @@
+# Node / Angular
+node_modules/
+.angular/
+dist/
+out-tsc/
+coverage/
+npm-debug.log*
+yarn-error.log
+
+# Java / Maven
+target/
+build/
+.mvn/wrapper/maven-wrapper.jar
+HELP.md
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+
+# Environment / secrets
+.env
+.env.*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,23 @@
+services:
+  etterem-db:
+    image: postgres:17
+    container_name: etterem-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: etterem_db
+      POSTGRES_USER: etterem_user
+      POSTGRES_PASSWORD: Etterem2026Secret!
+      TZ: Europe/Budapest
+      PGTZ: Europe/Budapest
+    ports:
+      - "5436:5432"
+    volumes:
+      - etterem-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etterem_user -d etterem_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  etterem-db-data:

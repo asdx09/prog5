@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: etterem_db
+      POSTGRES_USER: etterem_user
+      POSTGRES_PASSWORD: Etterem2026Secret!
+      TZ: Europe/Budapest
+      PGTZ: Europe/Budapest
+    volumes:
+      - etterem-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etterem_user -d etterem_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./etterem-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/etterem_db
+      SPRING_DATASOURCE_USERNAME: etterem_user
+      SPRING_DATASOURCE_PASSWORD: Etterem2026Secret!
+      TZ: Europe/Budapest
+    ports:
+      - "8082:8082"
+
+  frontend:
+    build: ./etterem-angular
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  etterem-db-data:

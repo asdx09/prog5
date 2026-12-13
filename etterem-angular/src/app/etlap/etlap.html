@@ -1,0 +1,62 @@
+<section class="today">
+  <h2>Mai napi menü</h2>
+  @if (todayMenu(); as menu) {
+    <p class="muted">
+      {{ menu.date }}
+      @if (menu.price != null) { · <strong>{{ menu.price | number:'1.0-0' }} Ft</strong> }
+    </p>
+    <ul>
+      @for (dish of menu.dishes; track dish.id) {
+        <li>{{ dish.name }} <span class="muted">({{ dish.categoryName }})</span></li>
+      }
+    </ul>
+  } @else if (todayMenuMissing()) {
+    <p class="muted">Mára nincs napi menü.</p>
+  } @else {
+    <p class="muted">Betöltés...</p>
+  }
+</section>
+
+<h2>Étlap</h2>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<nav class="filters">
+  <button [class.secondary]="selectedCategoryId() !== null" (click)="selectCategory(null)">Összes</button>
+  @for (c of categories(); track c.id) {
+    <button [class.secondary]="selectedCategoryId() !== c.id" (click)="selectCategory(c.id)">{{ c.name }}</button>
+  }
+</nav>
+
+@for (group of groups(); track group.category.id) {
+  <h3 class="category-title">{{ group.category.name }}</h3>
+  <div class="grid">
+    @for (dish of group.dishes; track dish.id) {
+      <article class="card">
+        @if (dish.imageUrl) {
+          <img [src]="dish.imageUrl" [alt]="dish.name" />
+        }
+        <div class="card-body">
+          <div class="card-head">
+            <h4>{{ dish.name }}</h4>
+            <span class="price">{{ dish.price | number:'1.0-0' }} Ft</span>
+          </div>
+          @if (dish.description) {
+            <p>{{ dish.description }}</p>
+          }
+          @if (dish.allergens.length > 0) {
+            <div class="allergens">
+              @for (a of dish.allergens; track a.id) {
+                <span class="tag">{{ a.name }}</span>
+              }
+            </div>
+          }
+        </div>
+      </article>
+    }
+  </div>
+} @empty {
+  <p class="muted">Nincs megjeleníthető étel.</p>
+}

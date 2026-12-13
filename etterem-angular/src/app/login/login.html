@@ -1,0 +1,19 @@
+<form class="login" (ngSubmit)="login()">
+  <h2>Admin bejelentkezés</h2>
+
+  <label>
+    Felhasználónév
+    <input name="username" [(ngModel)]="username" required autocomplete="username" />
+  </label>
+
+  <label>
+    Jelszó
+    <input name="password" type="password" [(ngModel)]="password" required autocomplete="current-password" />
+  </label>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <button type="submit" [disabled]="loading() || !username || !password">Belépés</button>
+</form>

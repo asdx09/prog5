@@ -1,0 +1,182 @@
+<div class="admin-head">
+  <h2>Adminisztráció</h2>
+  <button class="secondary" (click)="logout()">Kilépés</button>
+</div>
+
+<nav class="tabs">
+  <button [class.secondary]="tab() !== 'dishes'" (click)="selectTab('dishes')">Ételek</button>
+  <button [class.secondary]="tab() !== 'categories'" (click)="selectTab('categories')">Kategóriák</button>
+  <button [class.secondary]="tab() !== 'menus'" (click)="selectTab('menus')">Napi menük</button>
+  <button [class.secondary]="tab() !== 'allergens'" (click)="selectTab('allergens')">Allergének</button>
+</nav>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@switch (tab()) {
+
+  @case ('dishes') {
+    <form class="panel form" (ngSubmit)="saveDish()">
+      <h3>{{ editingDishId === null ? 'Új étel' : 'Étel szerkesztése' }}</h3>
+      <div class="row">
+        <label>Név <input name="name" [(ngModel)]="dishForm.name" required /></label>
+        <label>Ár (Ft) <input name="price" type="number" min="1" [(ngModel)]="dishForm.price" required /></label>
+        <label>Kategória
+          <select name="categoryId" [(ngModel)]="dishForm.categoryId" required>
+            <option [ngValue]="0" disabled>Válassz...</option>
+            @for (c of categories(); track c.id) {
+              <option [ngValue]="c.id">{{ c.name }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <label>Leírás <textarea name="description" rows="2" [(ngModel)]="dishForm.description"></textarea></label>
+      <label>Kép URL <input name="imageUrl" [(ngModel)]="dishForm.imageUrl" placeholder="https://..." /></label>
+      <fieldset>
+        <legend>Allergének</legend>
+        @for (a of allergens(); track a.id) {
+          <label class="check">
+            <input type="checkbox" [checked]="dishForm.allergenIds.includes(a.id)"
+                   (change)="toggleDishAllergen(a.id, $any($event.target).checked)" />
+            {{ a.name }}
+          </label>
+        } @empty {
+          <span class="muted">Még nincs allergén felvéve.</span>
+        }
+      </fieldset>
+      <label class="check"><input name="available" type="checkbox" [(ngModel)]="dishForm.available" /> Elérhető</label>
+      <div class="actions">
+        <button type="submit" [disabled]="!dishForm.name || !dishForm.price || !dishForm.categoryId">Mentés</button>
+        @if (editingDishId !== null) {
+          <button type="button" class="secondary" (click)="resetDishForm()">Mégse</button>
+        }
+      </div>
+    </form>
+
+    <table>
+      <thead>
+        <tr><th>Név</th><th>Kategória</th><th>Ár</th><th>Elérhető</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (d of dishes(); track d.id) {
+          <tr [class.unavailable]="!d.available">
+            <td>{{ d.name }}</td>
+            <td>{{ d.categoryName }}</td>
+            <td>{{ d.price | number:'1.0-0' }} Ft</td>
+            <td><input type="checkbox" [checked]="d.available" (change)="toggleAvailable(d)" /></td>
+            <td class="actions">
+              <button class="secondary" (click)="editDish(d)">Szerkesztés</button>
+              <button class="danger" (click)="deleteDish(d)">Törlés</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="muted">Nincs étel.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @case ('categories') {
+    <form class="panel form inline" (ngSubmit)="saveCategory()">
+      <label>{{ editingCategoryId === null ? 'Új kategória' : 'Kategória átnevezése' }}
+        <input name="categoryName" [(ngModel)]="categoryForm.name" required />
+      </label>
+      <button type="submit" [disabled]="!categoryForm.name">Mentés</button>
+      @if (editingCategoryId !== null) {
+        <button type="button" class="secondary" (click)="resetCategoryForm()">Mégse</button>
+      }
+    </form>
+
+    <table>
+      <thead><tr><th>Név</th><th></th></tr></thead>
+      <tbody>
+        @for (c of categories(); track c.id) {
+          <tr>
+            <td>{{ c.name }}</td>
+            <td class="actions">
+              <button class="secondary" (click)="editCategory(c)">Szerkesztés</button>
+              <button class="danger" (click)="deleteCategory(c)">Törlés</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2" class="muted">Nincs kategória.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @case ('menus') {
+    <form class="panel form" (ngSubmit)="saveMenu()">
+      <h3>{{ editingMenuId === null ? 'Új napi menü' : 'Napi menü szerkesztése' }}</h3>
+      <div class="row">
+        <label>Dátum <input name="date" type="date" [(ngModel)]="menuForm.date" required /></label>
+        <label>Menüár (Ft, opcionális) <input name="menuPrice" type="number" min="1" [(ngModel)]="menuForm.price" /></label>
+      </div>
+      <fieldset>
+        <legend>Ételek</legend>
+        <div class="dish-checks">
+          @for (d of dishes(); track d.id) {
+            <label class="check">
+              <input type="checkbox" [checked]="menuForm.dishIds.includes(d.id)"
+                     (change)="toggleMenuDish(d.id, $any($event.target).checked)" />
+              {{ d.name }} <span class="muted">({{ d.categoryName }})</span>
+            </label>
+          }
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" [disabled]="!menuForm.date || menuForm.dishIds.length === 0">Mentés</button>
+        @if (editingMenuId !== null) {
+          <button type="button" class="secondary" (click)="resetMenuForm()">Mégse</button>
+        }
+      </div>
+    </form>
+
+    <div class="panel inline">
+      <label>Ettől <input type="date" [(ngModel)]="menuFrom" /></label>
+      <label>Eddig <input type="date" [(ngModel)]="menuTo" /></label>
+      <button class="secondary" (click)="loadMenus()">Szűrés</button>
+    </div>
+
+    <table>
+      <thead><tr><th>Dátum</th><th>Ár</th><th>Ételek</th><th></th></tr></thead>
+      <tbody>
+        @for (m of menus(); track m.id) {
+          <tr>
+            <td>{{ m.date }}</td>
+            <td>{{ m.price != null ? (m.price | number:'1.0-0') + ' Ft' : '-' }}</td>
+            <td>{{ menuDishNames(m) }}</td>
+            <td class="actions">
+              <button class="secondary" (click)="editMenu(m)">Szerkesztés</button>
+              <button class="danger" (click)="deleteMenu(m)">Törlés</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="4" class="muted">Ebben az időszakban nincs menü.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  @case ('allergens') {
+    <form class="panel form inline" (ngSubmit)="addAllergen()">
+      <label>Új allergén <input name="allergenName" [(ngModel)]="newAllergenName" required /></label>
+      <button type="submit" [disabled]="!newAllergenName.trim()">Hozzáadás</button>
+    </form>
+
+    <table>
+      <thead><tr><th>Név</th><th></th></tr></thead>
+      <tbody>
+        @for (a of allergens(); track a.id) {
+          <tr>
+            <td>{{ a.name }}</td>
+            <td class="actions"><button class="danger" (click)="deleteAllergen(a)">Törlés</button></td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2" class="muted">Nincs allergén.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+}
