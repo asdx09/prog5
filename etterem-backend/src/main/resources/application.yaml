@@ -5,7 +5,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5436/etterem_db
     username: etterem_user
-    password: Etterem2026Secret!
+    password: Etterem2026Secret! #${DB_PASSWORD:Etterem2026Secret!}
   jpa:
     open-in-view: false
     properties:
@@ -16,8 +16,8 @@ app:
   seed:
     enabled: true
   admin:
-    username: admin
-    password: admin
+    username: admin #${ADMIN_USERNAME:admin}
+    password: admin #${ADMIN_PASSWORD:admin}
 
 server:
   port: 8082
